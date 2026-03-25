@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 { margin-bottom: 20px; }
+h2 { margin-bottom: 10px; font-size: 1.1rem; }
+
+/*Sections*/
+section {
+    margin-bottom: 24px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/*Formulaire*/
+.formulaire {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.formulaire input,
+.formulaire select {
+    padding: 6px 10px;
+    font-size: 0.95rem;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+}
+
+.formulaire-boutons {
+    display: flex;
+    gap: 8px;
+}
+
+/*Filtres*/
+#section-filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+#section-filtres input,
+#section-filtres select {
+    padding: 6px 10px;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+}
+
+/*Tableau*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid #ccc;
+}
+
+thead {
+    background-color: #f0f0f0;
+}
+
+/*Ligne d'un produit acheté : texte barré et grisé*/
+tr.achete td {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/*Boutons*/
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    background: #fff;
+    font-size: 0.9rem;
+}
+
+button:hover { background: #f0f0f0; }
+
+button#btnViderListe {
+    margin-left: auto;
+    color: #c00;
+    border-color: #c00;
+}
+
+button#btnViderListe:hover { background: #fff0f0; }
+
+/*Messages*/
+.erreur {
+    color: #c00;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.hidden { display: none; }
+
+#section-resume p { margin: 4px 0; }

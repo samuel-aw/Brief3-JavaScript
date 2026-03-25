@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Gestion Liste de Courses</title>
+</head>
+<body>
+    <h1>🛒 Ma Liste de Courses</h1>
+
+    <!--Formulaire d'ajout / modification-->
+    <section id="section-formulaire">
+        <h2 id="titre-formulaire">Ajouter un produit</h2>
+
+        <div class="formulaire">
+            <!--Champ caché pour stocker l'id lors d'une modification-->
+            <input type="hidden" id="editId" value="" />
+
+            <input type="text" id="inputNom" placeholder="Nom du produit *" />
+
+            <select id="inputCategorie">
+                <option value="">-- Catégorie *</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Légumes">Légumes</option>
+                <option value="Surgelés">Surgelés</option>
+                <option value="Produits laitiers">Produits laitiers</option>
+                <option value="Boulangerie">Boulangerie</option>
+                <option value="Boissons">Boissons</option>
+                <option value="Épicerie">Épicerie</option>
+                <option value="Autre">Autre</option>
+            </select>
+
+            <input type="number" id="inputQuantite" placeholder="Quantité *" min="1" value="1" />
+
+            <input type="text" id="inputUnite" placeholder="Unité (kg, L, pièce…)" />
+
+            <div class="formulaire-boutons">
+                <button id="btnSauvegarder">Ajouter</button>
+                <button id="btnAnnuler" class="hidden">Annuler</button>
+            </div>
+        </div>
+
+        <!--Message d'erreur affiché si les champs sont mal remplis-->
+        <p id="messageErreur" class="erreur hidden"></p>
+    </section>
+
+    <!--Filtres et recherche-->
+    <section id="section-filtres">
+        <input type="text" id="recherche" placeholder="🔍 Rechercher un produit..." />
+
+        <select id="filtreCategorie">
+            <option value="">Toutes les catégories</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Légumes">Légumes</option>
+            <option value="Surgelés">Surgelés</option>
+            <option value="Produits laitiers">Produits laitiers</option>
+            <option value="Boulangerie">Boulangerie</option>
+            <option value="Boissons">Boissons</option>
+            <option value="Épicerie">Épicerie</option>
+            <option value="Autre">Autre</option>
+        </select>
+
+        <select id="filtreStatut">
+            <option value="">Tous les statuts</option>
+            <option value="false">À acheter</option>
+            <option value="true">Déjà acheté</option>
+        </select>
+
+        <button id="btnReset">Réinitialiser les filtres</button>
+        <button id="btnViderListe">🗑 Vider la liste</button>
+    </section>
+
+    <!--Tableau des produits-->
+    <section id="section-tableau">
+        <table border="1">
+            <thead>
+            <tr>
+                <th>Acheté</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Quantité</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="corps-tableau"></tbody>
+        </table>
+
+        <p id="messageVide" class="hidden">Aucun produit correspond à votre recherche.</p>
+    </section>
+
+    <!--Résumé-->
+    <section id="section-resume">
+        <p id="compteur"></p>
+        <p id="compteurAchetes"></p>
+    </section>
+
+    <script src="courses.js"></script>
+</body>
+</html>
